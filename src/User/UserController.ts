@@ -6,10 +6,12 @@ import { IControllerContract } from "./UserTypes";
 export const controllerMethods: IControllerContract = {
     registation: async (req, res) => {
         const { email, password } = req.body;
+        console.log(email, password )
         if (!email || !password) {
             res.status(422).json("Некоректні дані при реєстрації");
             return;
         }
+        console.log(req.body )
         const result = await ServiceMethods.registation(req.body);
         checkAndSend(result, res, 201);
     },

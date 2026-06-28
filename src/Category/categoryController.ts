@@ -24,7 +24,7 @@ export class CategoryController {
             res.status(500).json({ error: 'Failed to fetch categoriees' });
         }
     }
-    async findById(req: Request, res: Response): Promise<void> {
+    async findById(req: Request<{id: string}>, res: Response): Promise<void> {
         try {
             const id = parseInt(req.params.id);
             const category = await CategoryService.getCategoryById(id);
@@ -38,7 +38,7 @@ export class CategoryController {
             res.status(500).json({ error: 'Failed to fetch category' });
         }
     }
-    async update(req: Request, res: Response): Promise<void> {
+    async update(req: Request<{id: string}>, res: Response): Promise<void> {
         try {
             const id = parseInt(req.params.id);
             const updatedCategory = await CategoryService.updateCategory(id, req.body);
@@ -51,7 +51,7 @@ export class CategoryController {
             }
         }
     }
-    async delete(req: Request, res: Response): Promise<void> {
+    async delete(req: Request<{id: string}>, res: Response): Promise<void> {
         try {
             const id = parseInt(req.params.id);
             await CategoryService.deleteCategory(id);

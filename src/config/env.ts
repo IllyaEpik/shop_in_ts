@@ -15,9 +15,9 @@ export const EMAIL = cleanEnv(process.env, {
   EMAIL: str({ devDefault: "dev_secret_email" }),
   DATABASE_URL: str()
 }).EMAIL;
-export const NAME = cleanEnv(process.env, {
-  NAME: str({ devDefault: "dev_secret_email" }),
-  DATABASE_URL: str()
-}).NAME;
+// export const NAME = cleanEnv(process.env, {
+//   NAME: str({ devDefault: "dev_secret_email" }),
+//   DATABASE_URL: str()
+// }).NAME;
 
 export default SECRET_KEY;
